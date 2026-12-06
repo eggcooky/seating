@@ -1,23 +1,21 @@
 {
-  "version": "4.0.26",
-  "date": "2026-12-06",
-  "sha256": "e96b8877af3cfec699a25c5e8a779a5bcbd4fd02bf055e8014022df71ec38fe7",
-  "pkgSha256": "78cf1fc170e78058ee697324809a6fc5ef34c37bd113164f7692a5cea72b520e",
+  "version": "4.0.31",
+  "date": "2026-12-07",
+  "sha256": "837fc86790d9f70e98a42da868caf32288de03219e673d4bb50541c92bec011b",
+  "pkgSha256": "21c38a473583af7302570e89ed62a2b8d2d81098e1269fa9337564714d7e8b65",
   "knownPkgHashes": {
+    "4.0.31": "21c38a473583af7302570e89ed62a2b8d2d81098e1269fa9337564714d7e8b65",
+    "4.0.30": "29ed88ba12d573f4ed8c8bb383ad3e9269e1e0f797fca1ab08e6e2277643f0dc",
+    "4.0.29": "225d7ae0d4829b3c653ae52b3ad8f8f62282cc37cdf0ec31b1f3eacfb9dbdf0e",
+    "4.0.28": "146ee02d48ae8ddb55f036b10fc03bb62bb92c94d057d8bdc4f23902a0859d39",
+    "4.0.27": "18ff14d8582b1befa848bca190c44be82b30a2d0e1714cbd9f8e9a6882d01281",
     "4.0.26": "78cf1fc170e78058ee697324809a6fc5ef34c37bd113164f7692a5cea72b520e",
     "4.0.25": "3cb9e3c0e874737927b63434b27b2d0f84c4a62ccd2048efb9f1f10beccf65b6",
     "4.0.24": "3e5dc009a5eb1c7af3f20176374b8cecfb1e32ce0d43bf0fb3d5c835f99efac4",
     "4.0.23": "e7ad8e023be6122398e7f4cf73868762b0191b7615973e2e289d07797a7b19ca",
-    "4.0.22": "de9de19cf067925389beb6bb89d8004cfef9ca5e2f627d8c00664d48f1c959d5",
-    "4.0.21": "7223704c9cbb85a37bbdfb9441655a51ca60b823875e1f4dbf4bd26e22d0a557",
-    "4.0.20": "984a4af02fdb4afcd7cf32a9678f2026f473da49326c14a095ef7ddf485903e8",
-    "4.0.19": "50cf470106a631ef32669fff634c7a0d74335a934bbcd16de583ab2950ba6e9a",
-    "4.0.18": "79e01518d980ad85965641febf50da579d304728cc7235cd2f67d6b8fe6de4c9",
-    "4.0.17": "6dd44f56e0ea12035715a0aa4103e33efae8c311162bcb0573bc6800b18f6dc6"
+    "4.0.22": "de9de19cf067925389beb6bb89d8004cfef9ca5e2f627d8c00664d48f1c959d5"
   },
   "notes": [
-    "보기 전용 안내 모달의 헤더·본문·버튼 스타일을 기존 모달 양식으로 통일하고, 우측 버튼명을 [출력]으로 일원화했습니다.",
-    "보기 전용 창에서 캡처·표 복사 완료 알림이 흐린 배경 뒤에 가려지지 않도록 안내 카드 안에 표시합니다.",
-    "임시 세션·저장 보류·보기 전용 상태 색상, 룰렛 회전 중 성명 칸 비활성 표시, 엑셀 따옴표 오류 배너와 커서를 통일했습니다."
+    "GitHub Pages 기본 주소(/seating/) 바로 실행과 업데이트 다운로드를 단일 파일로 통합하기 위해 원격 배포·복구 주소를 seating.html에서 index.html로 전환했습니다."
   ]
 }
