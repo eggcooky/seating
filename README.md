@@ -1,1 +1,81 @@
-# seating
+# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.32`)
+
+A zero-install, **single-file offline HTML** classroom seating chart manager for teachers.  
+설치 없이 웹 또는 오프라인(`file://`) 단일 HTML 파일로 바로 사용할 수 있는 학급 자리 배치 도구입니다.
+
+- **Web App (GitHub Pages)**: https://eggcooky.github.io/seating/
+- **Offline Use**: Download [`index.html`](./index.html) and double-click it in Chrome or Edge — works without an internet connection.
+
+> **Note**: This repository hosts only the distributed single-file build (`index.html`) and version metadata (`version.json`). Source code is not publicly distributed here.
+
+---
+
+## Key Features · 주요 기능
+
+- **Excel / NEIS Paste (`엑셀 붙여넣기`)**: Paste rosters directly with flexible column order, multi-line cells, class-number formats (`3`, `1-3`, `1반 3`, `3-1-15`, `30103`), and automatic gender detection.
+- **Flexible Layouts (`책상 대형 · 통로 편집`)**: 5–8 column presets, up to 6 saved custom layouts, drag-free click swap/move, aisle insert/remove, lock seats, and fullscreen projector mode.
+- **Smart Assignment & Roulette (`자동 배정 · 원형 룰렛`)**: Gender pairing modes, front-row seats, previous-seat exclusion, animated roulette draw (single / row), and sequential name reveal.
+- **Print & Export (`출력 · 한글 · 캡처 · 표 복사`)**:
+  - A4 landscape print (student / teacher orientation, optional left roster, 4 monochrome shading modes)
+  - Direct **Hangul (`.hwpx`, KS X 6101)** export (A4 landscape, `7 mm` margins, auto-fit to 1 page, 100% offline)
+  - High-resolution **PNG capture** + clipboard copy
+  - **Table copy** for Hangul / Word / Excel (`Ctrl+V`)
+- **Multi-Class & Backup (`다중학급 · JSON 백업`)**: Manage up to 7 classes locally in the browser with single-file JSON backup/restore.
+
+## Offline & Privacy · 오프라인 및 개인정보 안내
+
+- **Zero external CDNs, fonts, or tracking scripts.**
+- **Zero student data transmission**: All rosters and seating charts stay strictly inside your browser (`localStorage`) or the JSON files you save manually.
+- **Optional Update Check**: When online, the app performs a single read-only `GET` request to `https://eggcooky.github.io/seating/version.json` on startup to check for newer versions and verify `SHA-256` integrity. You can disable this anytime in **`[도움말]` → 「시작할 때 새 버전 확인」**.
+
+## Latest Changes (`v4.0.32` · 2026-12-07)
+
+- Added offline standard **Hangul (`.hwpx`)** direct export (A4 landscape, `7 mm` margins on all four sides, single-page fit, synced with orientation/roster/shading options; zero storage writes in read-only view).
+- Updated the print options modal actions to a clean `2×2` layout (**출력 · 한글 / 캡처 · 표 복사**) with a bottom **닫기** button.
+- Switched distribution license to **Freeware** (`Copyright (c) 2026 eggcooky. All rights reserved.`) and added Third-Party Open-Source Notices (MIT).
+
+---
+
+## License
+
+Copyright (c) 2026 **eggcooky**. All rights reserved.
+
+This distributed software is released as **Freeware** for personal, classroom, and non-commercial educational use. It is **not** open-source software.
+
+- **Allowed**: Download, run, and share unmodified copies for personal, classroom, or non-commercial educational purposes with copyright attribution (`Copyright (c) 2026 eggcooky`) kept intact.
+- **Not allowed without prior written permission**: Modification, derivative works, rebranding, removal of copyright notices, or commercial resale.
+- **Warranty**: Provided **"AS IS"**, without warranty of any kind. See [`LICENSE`](./LICENSE) for full terms.
+
+### AI-Assisted Development Note
+
+This software was planned, specified, reviewed, and tested by **eggcooky** (including classroom workflow design, UI/UX decisions, iterative bug triage, and verification) with assistance from AI coding tools.
+
+---
+
+## Third-Party Open-Source Notices
+
+The bundled single-file HTML incorporates the following runtime libraries distributed under the **MIT License** (build-time dev tools are not included in the distributed HTML):
+
+- **React**, **React DOM**, **Scheduler** — Copyright (c) Meta Platforms, Inc. and affiliates. (MIT License)
+- **Zustand** — Copyright (c) 2019 Paul Henschel. (MIT License)
+- **Tailwind CSS** (compiled utility stylesheet) — Copyright (c) Tailwind Labs, Inc. (MIT License)
+
+```text
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

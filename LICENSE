@@ -1,0 +1,36 @@
+Freeware License (Non-Commercial Personal & Educational Use)
+
+Copyright (c) 2026 eggcooky. All rights reserved.
+
+This software ("Classroom Seating Manager", including its single-file HTML
+distribution and related documentation, collectively the "Software") is
+proprietary freeware, not open-source software.
+
+1. Permitted Use & Sharing
+   You are granted a non-exclusive, revocable, royalty-free license to
+   download, run, and share unmodified copies of the distributed Software
+   for personal, classroom, and non-commercial educational purposes, provided
+   that this copyright notice and attribution to "eggcooky" remain intact.
+
+2. Restrictions
+   Without prior written permission from the copyright holder, you may not:
+   - modify, adapt, translate, or create derivative works from the Software;
+   - remove, alter, or obscure any copyright or attribution notices;
+   - rebrand or redistribute the Software as your own product or service; or
+   - sell, rent, lease, sublicense, or otherwise use the Software for direct
+     commercial resale or paid distribution.
+
+3. Third-Party Open-Source Components
+   The distributed single-file bundle incorporates third-party open-source
+   libraries licensed under the MIT License (React, React DOM, Scheduler,
+   Zustand, and compiled Tailwind CSS utilities). Those libraries remain
+   governed by their respective MIT licenses; see README.md for full notices.
+
+4. Disclaimer of Warranty & Limitation of Liability
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY,
+   WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF
+   OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
