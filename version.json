@@ -1,9 +1,10 @@
 {
-  "version": "4.0.31",
+  "version": "4.0.32",
   "date": "2026-12-07",
-  "sha256": "837fc86790d9f70e98a42da868caf32288de03219e673d4bb50541c92bec011b",
-  "pkgSha256": "21c38a473583af7302570e89ed62a2b8d2d81098e1269fa9337564714d7e8b65",
+  "sha256": "ab641bcee82c64d70a42d1e2ee6cb7eb18eb299d39e66fbd000c6f83577d98b1",
+  "pkgSha256": "194bb363edba67530d817206debed5938307d5a8efae3e5122980ff8f2b030f1",
   "knownPkgHashes": {
+    "4.0.32": "194bb363edba67530d817206debed5938307d5a8efae3e5122980ff8f2b030f1",
     "4.0.31": "21c38a473583af7302570e89ed62a2b8d2d81098e1269fa9337564714d7e8b65",
     "4.0.30": "29ed88ba12d573f4ed8c8bb383ad3e9269e1e0f797fca1ab08e6e2277643f0dc",
     "4.0.29": "225d7ae0d4829b3c653ae52b3ad8f8f62282cc37cdf0ec31b1f3eacfb9dbdf0e",
@@ -12,10 +13,11 @@
     "4.0.26": "78cf1fc170e78058ee697324809a6fc5ef34c37bd113164f7692a5cea72b520e",
     "4.0.25": "3cb9e3c0e874737927b63434b27b2d0f84c4a62ccd2048efb9f1f10beccf65b6",
     "4.0.24": "3e5dc009a5eb1c7af3f20176374b8cecfb1e32ce0d43bf0fb3d5c835f99efac4",
-    "4.0.23": "e7ad8e023be6122398e7f4cf73868762b0191b7615973e2e289d07797a7b19ca",
-    "4.0.22": "de9de19cf067925389beb6bb89d8004cfef9ca5e2f627d8c00664d48f1c959d5"
+    "4.0.23": "e7ad8e023be6122398e7f4cf73868762b0191b7615973e2e289d07797a7b19ca"
   },
   "notes": [
-    "GitHub Pages 기본 주소(/seating/) 바로 실행과 업데이트 다운로드를 단일 파일로 통합하기 위해 원격 배포·복구 주소를 seating.html에서 index.html로 전환했습니다."
+    "출력 창에 표준 한글(.hwpx) 직접 저장 기능을 추가했습니다. A4 가로·사방 7mm 여백·1쪽 맞춤으로 시점·명렬표·음영 옵션을 그대로 반영해 오프라인에서 저장합니다.",
+    "출력 설정 모달 하단 버튼을 2×2 배치(출력·한글 / 캡처·표 복사)와 하단 닫기 버튼으로 정리했습니다.",
+    "라이선스를 비공개 소스 Freeware(Copyright (c) 2026 eggcooky)로 전환하고 서드파티 MIT 오픈소스 고지를 반영했습니다."
   ]
 }
