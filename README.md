@@ -1,4 +1,4 @@
-# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.32`)
+# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.34`)
 
 A zero-install, **single-file offline HTML** classroom seating chart manager for teachers.  
 설치 없이 웹 또는 오프라인(`file://`) 단일 HTML 파일로 바로 사용할 수 있는 학급 자리 배치 도구입니다.
@@ -24,11 +24,21 @@ A zero-install, **single-file offline HTML** classroom seating chart manager for
 
 ## Offline & Privacy · 오프라인 및 개인정보 안내
 
-- **Zero external CDNs, fonts, or tracking scripts.**
+- **Zero third-party CDNs, web fonts, or tracking scripts.**
 - **Zero student data transmission**: All rosters and seating charts stay strictly inside your browser (`localStorage`) or the JSON files you save manually.
 - **Optional Update Check**: When online, the app performs a single read-only `GET` request to `https://eggcooky.github.io/seating/version.json` on startup to check for newer versions and verify `SHA-256` integrity. You can disable this anytime in **`[도움말]` → 「시작할 때 새 버전 확인」**.
 
-## Latest Changes (`v4.0.32` · 2026-12-07)
+## Latest Changes (`v4.0.34` · 2026-12-07)
+
+- Added automatic gender recognition for **`남성` / `여성`** (and **`Male` / `Female`**) in Excel and PDF roster pastes while keeping real names (`김남성`, `이여성`) unaffected.
+- Added a smart **`학년·반 함께 표시`** checkbox inside the Excel paste preview whenever class labels are detected: defaults to **OFF** (number only) for a single class and **ON** for multi-class / mixed rosters, with automatic sequential renumbering if unchecking causes duplicate numbers.
+
+### Previous (`v4.0.33` · 2026-12-07)
+
+- Renamed the `.hwpx` export button label in the print modal to **`📄 한글 문서 저장`** for clearer action intent.
+- Added keyboard focus trap to the integrity warning modal, improved keyboard shortcut convenience, added Chrome/Edge/HTTPS guidance for read-only browsers without Web Locks, sanitized tab/newline characters in TSV table-copy titles, and isolated post-save handling in the JSON file picker flow.
+
+### Previous (`v4.0.32` · 2026-12-07)
 
 - Added offline standard **Hangul (`.hwpx`)** direct export (A4 landscape, `7 mm` margins on all four sides, single-page fit, synced with orientation/roster/shading options; zero storage writes in read-only view).
 - Updated the print options modal actions to a clean `2×2` layout (**출력 · 한글 / 캡처 · 표 복사**) with a bottom **닫기** button.
