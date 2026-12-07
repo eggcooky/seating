@@ -1,4 +1,4 @@
-# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.34`)
+# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.35`)
 
 A zero-install, **single-file offline HTML** classroom seating chart manager for teachers.  
 설치 없이 웹 또는 오프라인(`file://`) 단일 HTML 파일로 바로 사용할 수 있는 학급 자리 배치 도구입니다.
@@ -28,7 +28,13 @@ A zero-install, **single-file offline HTML** classroom seating chart manager for
 - **Zero student data transmission**: All rosters and seating charts stay strictly inside your browser (`localStorage`) or the JSON files you save manually.
 - **Optional Update Check**: When online, the app performs a single read-only `GET` request to `https://eggcooky.github.io/seating/version.json` on startup to check for newer versions and verify `SHA-256` integrity. You can disable this anytime in **`[도움말]` → 「시작할 때 새 버전 확인」**.
 
-## Latest Changes (`v4.0.34` · 2026-12-07)
+## Latest Changes (`v4.0.35` · 2026-12-07)
+
+- Turning off **Multi-Class Mode (`다중학급`)** while viewing class slots `2–7` now safely switches back to slot `1` before saving (keeping slots `2–7` intact), matching startup and read-only view behavior; if slot switching is blocked (e.g., while a roulette draw is spinning or edits are pending), the toggle remains on so UI and active class never go out of sync.
+- Narrowed cross-tab storage sync error handling so post-load UI refresh exceptions can no longer falsely flag valid saved data as corrupted.
+- Standardized keyboard focus trapping (`Tab`/`Shift+Tab` cycling, nested dialogs, and focus restoration on close) across all application modals.
+
+### Previous (`v4.0.34` · 2026-12-07)
 
 - Added automatic gender recognition for **`남성` / `여성`** (and **`Male` / `Female`**) in Excel and PDF roster pastes while keeping real names (`김남성`, `이여성`) unaffected.
 - Added a smart **`학년·반 함께 표시`** checkbox inside the Excel paste preview whenever class labels are detected: defaults to **OFF** (number only) for a single class and **ON** for multi-class / mixed rosters, with automatic sequential renumbering if unchecking causes duplicate numbers.
