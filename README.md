@@ -1,4 +1,4 @@
-# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.35`)
+# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.36`)
 
 A zero-install, **single-file offline HTML** classroom seating chart manager for teachers.  
 설치 없이 웹 또는 오프라인(`file://`) 단일 HTML 파일로 바로 사용할 수 있는 학급 자리 배치 도구입니다.
@@ -12,7 +12,7 @@ A zero-install, **single-file offline HTML** classroom seating chart manager for
 
 ## Key Features · 주요 기능
 
-- **Excel / NEIS Paste (`엑셀 붙여넣기`)**: Paste rosters directly with flexible column order, multi-line cells, class-number formats (`3`, `1-3`, `1반 3`, `3-1-15`, `30103`), and automatic gender detection.
+- **Excel / NEIS Paste & File Import (`엑셀 붙여넣기 · 파일 열기`)**: Paste rosters or open/drag-and-drop **`.xlsx`, `.cell`, `.hwpx`, `.csv`, `.tsv`** (and HTML `.xls`) files 100% offline with flexible column order, multi-sheet/table selector, class-number formats (`3`, `1-3`, `1반 3`, `3-1-15`, `30103`), and automatic gender detection.
 - **Flexible Layouts (`책상 대형 · 통로 편집`)**: 5–8 column presets, up to 6 saved custom layouts, drag-free click swap/move, aisle insert/remove, lock seats, and fullscreen projector mode.
 - **Smart Assignment & Roulette (`자동 배정 · 원형 룰렛`)**: Gender pairing modes, front-row seats, previous-seat exclusion, animated roulette draw (single / row), and sequential name reveal.
 - **Print & Export (`출력 · 한글 · 캡처 · 표 복사`)**:
@@ -28,7 +28,13 @@ A zero-install, **single-file offline HTML** classroom seating chart manager for
 - **Zero student data transmission**: All rosters and seating charts stay strictly inside your browser (`localStorage`) or the JSON files you save manually.
 - **Optional Update Check**: When online, the app performs a single read-only `GET` request to `https://eggcooky.github.io/seating/version.json` on startup to check for newer versions and verify `SHA-256` integrity. You can disable this anytime in **`[도움말]` → 「시작할 때 새 버전 확인」**.
 
-## Latest Changes (`v4.0.35` · 2026-12-07)
+## Latest Changes (`v4.0.36` · 2026-12-08)
+
+- Added **100% offline, zero-dependency roster file import** inside the paste modal (**`📂 파일 열기`** button + centered cloud drag-and-drop zone): supports **`.xlsx`**, Hancom Cell **`.cell`** (OOXML), Hangul **`.hwpx`**, **`.csv` / `.tsv` / `.txt`** (UTF-8 / EUC-KR), and HTML-based `.xls` files with automatic multi-sheet / multi-table selection, `10 MB` file / `20 MB` inflated safety caps, and clear copy-paste guidance for legacy `.hwp`/`.xls` or password-protected files.
+- Turning off **Multi-Class Mode (`다중학급`)** from slots `2–7` now shows a **`warn`** toast when slot `1` is under future-schema or corrupted-data protection.
+- Refined the class-label-strip preview note wording to **`중복 번호 자동 보정`**.
+
+### Previous (`v4.0.35` · 2026-12-07)
 
 - Turning off **Multi-Class Mode (`다중학급`)** while viewing class slots `2–7` now safely switches back to slot `1` before saving (keeping slots `2–7` intact), matching startup and read-only view behavior; if slot switching is blocked (e.g., while a roulette draw is spinning or edits are pending), the toggle remains on so UI and active class never go out of sync.
 - Narrowed cross-tab storage sync error handling so post-load UI refresh exceptions can no longer falsely flag valid saved data as corrupted.
