@@ -1,4 +1,4 @@
-# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.36`)
+# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.37`)
 
 A zero-install, **single-file offline HTML** classroom seating chart manager for teachers.  
 설치 없이 웹 또는 오프라인(`file://`) 단일 HTML 파일로 바로 사용할 수 있는 학급 자리 배치 도구입니다.
@@ -28,7 +28,13 @@ A zero-install, **single-file offline HTML** classroom seating chart manager for
 - **Zero student data transmission**: All rosters and seating charts stay strictly inside your browser (`localStorage`) or the JSON files you save manually.
 - **Optional Update Check**: When online, the app performs a single read-only `GET` request to `https://eggcooky.github.io/seating/version.json` on startup to check for newer versions and verify `SHA-256` integrity. You can disable this anytime in **`[도움말]` → 「시작할 때 새 버전 확인」**.
 
-## Latest Changes (`v4.0.36` · 2026-12-08)
+## Latest Changes (`v4.0.37` · 2026-12-08)
+
+- **Hardened offline roster file import**: Preserved column alignment for merged cells in Hangul **`.hwpx`** (`colAddr`/`rowSpan`/`colSpan`) and HTML **`.xls`** (`rowspan`/`colspan`), added **UTF-16LE / UTF-16BE BOM** support for Excel Unicode Text (`.txt`), strictly enforced the `20 MB` cumulative inflate cap via sequential decompression, excluded empty formatted cells from column counts, fixed extension detection for long filenames (>120 chars), added 500-row truncation notices for `.hwpx` / HTML `.xls`, and improved ZIP comment/CDH boundary and HTML leading-comment handling.
+- **Added top-level React ErrorBoundary recovery screen**: Prevents blank screens on unexpected render exceptions and provides a read-only **emergency JSON backup** download alongside safe page reload without modifying saved data.
+- **UX, sync & storage safety polish**: Cancels in-flight file loads when the user edits/clears text, blocks accidental browser navigation when dropping files outside the modal dropzone, aligns >45-student class-label preview with the 45-student cap, preserves the `warn` toast when switching back to a corrupted-and-backed-up slot 1, clears stale sync badges before post-load UI refresh, and shows a one-time `warn` toast on `localStorage` save failure (such as `QuotaExceededError`).
+
+### Previous (`v4.0.36` · 2026-12-08)
 
 - Added **100% offline, zero-dependency roster file import** inside the paste modal (**`📂 파일 열기`** button + centered cloud drag-and-drop zone): supports **`.xlsx`**, Hancom Cell **`.cell`** (OOXML), Hangul **`.hwpx`**, **`.csv` / `.tsv` / `.txt`** (UTF-8 / EUC-KR), and HTML-based `.xls` files with automatic multi-sheet / multi-table selection, `10 MB` file / `20 MB` inflated safety caps, and clear copy-paste guidance for legacy `.hwp`/`.xls` or password-protected files.
 - Turning off **Multi-Class Mode (`다중학급`)** from slots `2–7` now shows a **`warn`** toast when slot `1` is under future-schema or corrupted-data protection.
