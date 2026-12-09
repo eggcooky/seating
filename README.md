@@ -1,4 +1,4 @@
-# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.38`)
+# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.39`)
 
 A zero-install, **single-file offline HTML** classroom seating chart manager for teachers.  
 설치 없이 웹 또는 오프라인(`file://`) 단일 HTML 파일로 바로 사용할 수 있는 학급 자리 배치 도구입니다.
@@ -28,7 +28,14 @@ A zero-install, **single-file offline HTML** classroom seating chart manager for
 - **Zero student data transmission**: All rosters and seating charts stay strictly inside your browser (`localStorage`) or the JSON files you save manually.
 - **Optional Update Check**: When online, the app performs a single read-only `GET` request to `https://eggcooky.github.io/seating/version.json` on startup to check for newer versions and verify `SHA-256` integrity. You can disable this anytime in **`[도움말]` → 「시작할 때 새 버전 확인」**.
 
-## Latest Changes (`v4.0.38` · 2026-12-09)
+## Latest Changes (`v4.0.39` · 2026-12-09)
+
+- **Modernized copy, visual hierarchy, and outline SVG icons**: Shortened primary toolbar labels (`엑셀·파일`, `학생용 (위)` / `교탁용 (아래)` for extra single-row headroom at 1280px, `백업 저장` / `백업 복원`, `자리 바꾸기`, `이름 가리기` / `효과음` with `aria-pressed`, `명렬표 열기`), softened the backup-save button to a light emerald secondary tone, and replaced mixed OS emojis on core toolbar and seat-lock controls with unified `stroke="currentColor"` outline SVG icons.
+- **Rounded on-screen desk cards with synchronized row gaps**: Updated on-screen seat cards to `rounded-lg` with soft borders, hover elevation, and a `6px` vertical gap — fully synchronized with aisle hover guides, row buttons, and automatic row-height calculation (A4 print and `.hwpx` export retain crisp square black borders).
+- **Optional rule-summary chip strip (default `OFF`)**: Added a browser-local toggle inside `배치 조건 설정` (`교실 화면 상단에 적용 조건 요약 표시`, off by default for clean classroom projection) showing clickable general-rule pills above the seating chart.
+- **Updated Help Guide & self-diagnostics**: Synced help guide references with `.hwpx` export, `엑셀·파일`, and `백업 저장`; added `DecompressionStream` capability reporting and a lightweight `.hwpx` generation smoke check inside the built-in 5-item diagnostics suite.
+
+### Previous (`v4.0.38` · 2026-12-09)
 
 - **Replaced paste-modal dropzone icon**: Switched from the cloud upload graphic to a clean, neutral **table sheet + drop arrow (`↓`) outline SVG** with a transparent mask cutout — avoiding any false impression of cloud uploads while representing all supported offline roster formats (`.xlsx`, `.cell`, `.hwpx`, `.csv`, `.tsv`).
 - **Polished HTML `.xls` parsing**: Excluded nested `<table>` text per cell rather than skipping entire data rows (preserving rows and `rowspan` alignment while still filtering pure layout wrapper tables), and stripped `<script>`, `<style>`, and `<noscript>` nodes right after `DOMParser` so stray inline code strings never leak into cell text.
