@@ -1,4 +1,4 @@
-# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.39`)
+# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.42`)
 
 A zero-install, **single-file offline HTML** classroom seating chart manager for teachers.  
 설치 없이 웹 또는 오프라인(`file://`) 단일 HTML 파일로 바로 사용할 수 있는 학급 자리 배치 도구입니다.
@@ -28,7 +28,26 @@ A zero-install, **single-file offline HTML** classroom seating chart manager for
 - **Zero student data transmission**: All rosters and seating charts stay strictly inside your browser (`localStorage`) or the JSON files you save manually.
 - **Optional Update Check**: When online, the app performs a single read-only `GET` request to `https://eggcooky.github.io/seating/version.json` on startup to check for newer versions and verify `SHA-256` integrity. You can disable this anytime in **`[도움말]` → 「시작할 때 새 버전 확인」**.
 
-## Latest Changes (`v4.0.39` · 2026-12-09)
+## Latest Changes (`v4.0.42` · 2026-12-10)
+
+- **Preserved confirmed inline roster edits across Undo / Redo**: When a teacher adds or removes a student and then edits an existing student's name (committed via `Enter` or blur), gender, or class/number inline, those confirmed field updates are synced into existing undo roster snapshots by matching student ID — so undoing or redoing the add/remove no longer reverts the unrelated student edit.
+- **Kept canceled inline name drafts from mutating history**: In-progress typing, `Esc` cancellations, blank-input restorations, and reverting back to the original name before blur do not touch undo snapshots, preserving accurate rollback of earlier bulk roster edits.
+
+### Previous (`v4.0.41` · 2026-12-10)
+
+- **Cleared redo history on direct post-undo edits**: Inline roster updates (name, gender, class/number), single-seat lock toggles, and committed rule changes now invalidate the corresponding redo stack so newer edits cannot be overwritten by an older snapshot upon pressing Redo (`Ctrl+Y` / `↪`).
+- **Scoped unlock-all 3-second confirmation**: Bound the footer unlock-all confirmation state (`정말 해제? (3)`) to the active class slot, screen mode, and exact set of locked seat IDs (also resetting on blur), and re-checked the wall-clock deadline (`Date.now()`) on the second click so switching classes or delayed timer callbacks can never trigger an accidental immediate unlock.
+- **Blocked undo/redo controls during roulette spins & auto-column draws**: Applied the shared spin guard across the history restore/redo actions, split `[↩ | ↪]` sidebar buttons, header history popover items, keyboard shortcuts, and the unlock-all footer button.
+- **Pair-modal selection re-validation & UI polish**: Re-validated pending two-student selections whenever pair rules change across tabs so newly conflicting selections are cleared and disabled before submission, and added consistent `transition` styling to modal clear/reset text buttons.
+
+### Previous (`v4.0.40` · 2026-12-10)
+
+- **Multi-select student chip grids for seating rules**: Replaced dropdown pickers in the seating rules and pair-rule modals with quick clickable check-chip grids using the same slim left gender stripe (`sky`/`rose`, or neutral when gender mode is off) while remaining 100% compatible with existing JSON backups (`schemaVersion: 1`). The front-row section (`max-w-xl`) now displays a live `앞줄 N / M석` capacity badge, an inline overflow notice (opening the overflow dialog only on the first crossing), and removable compact tags; the pair-rule modal switched to a spacious tabbed layout supporting batch selection (up to 8 students = 28 pairs at once, skipping duplicates/conflicts in a single save, 5+ warning notice, and one-click undo for the last added batch) and proactive chip disabling for already-assigned or conflicting pairs.
+- **Redo (`Ctrl+Y` / `Ctrl+Shift+Z`) with split `[↩ | ↪]` toolbar buttons**: Replaced the single undo text button in row 3 of the left sidebar with a compact split icon group (`#undoSeatBtn` / `#redoSeatBtn`, zero extra row height) backed by symmetric restore history across normal/preset stacks and IME-safe shortcuts.
+- **Conditional Unlock-All button (`N명 · 모두 해제`)**: Displayed inline next to the locked-seat legend in the classroom card footer only when at least 1 desk is locked (zero layout shift when unused; respects the 2-action top header rule). Unlocking 3 or more desks requires a 3-second inline confirmation (`정말 해제? (3)`), and every unlock-all action is reversible via Undo/Redo.
+- **Removed optional rule-summary chip strip**: Cleanly removed the `v4.0.39` rule-summary header chips and browser-local toggle to keep the classroom card and rules dialog minimal (active rules continue to show the indicator dot on `배치 조건 설정`).
+
+### Previous (`v4.0.39` · 2026-12-09)
 
 - **Modernized copy, visual hierarchy, and outline SVG icons**: Shortened primary toolbar labels (`엑셀·파일`, `학생용 (위)` / `교탁용 (아래)` for extra single-row headroom at 1280px, `백업 저장` / `백업 복원`, `자리 바꾸기`, `이름 가리기` / `효과음` with `aria-pressed`, `명렬표 열기`), softened the backup-save button to a light emerald secondary tone, and replaced mixed OS emojis on core toolbar and seat-lock controls with unified `stroke="currentColor"` outline SVG icons.
 - **Rounded on-screen desk cards with synchronized row gaps**: Updated on-screen seat cards to `rounded-lg` with soft borders, hover elevation, and a `6px` vertical gap — fully synchronized with aisle hover guides, row buttons, and automatic row-height calculation (A4 print and `.hwpx` export retain crisp square black borders).
