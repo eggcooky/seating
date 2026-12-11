@@ -1,20 +1,21 @@
-# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.42`)
+# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.43`)
 
 A zero-install, **single-file offline HTML** classroom seating chart manager for teachers.  
 설치 없이 웹 또는 오프라인(`file://`) 단일 HTML 파일로 바로 사용할 수 있는 학급 자리 배치 도구입니다.
 
 - **Web App (GitHub Pages)**: https://eggcooky.github.io/seating/
-- **Offline Use**: Download [`index.html`](./index.html) and double-click it in Chrome or Edge — works without an internet connection.
+- **Offline Use** — Save [`index.html`](./index.html) and open it in Chrome or Edge. The in-app updater suggests `자리바꾸기(v4.0.43).html` for this release.
+- **오프라인 실행** — 앱에서 [최신 버전 받기]로 저장한 `자리바꾸기(v4.0.43).html`을 Chrome 또는 Edge에서 열어 주세요. 인터넷 연결 없이 사용할 수 있습니다.
 
-> **Note**: This repository hosts only the distributed single-file build (`index.html`) and version metadata (`version.json`). Source code is not publicly distributed here.
+> This repository provides the single-file app and its update metadata (`version.json`). Source code is not publicly distributed here.
 
 ---
 
 ## Key Features · 주요 기능
 
-- **Excel / NEIS Paste & File Import (`엑셀 붙여넣기 · 파일 열기`)**: Paste rosters or open/drag-and-drop **`.xlsx`, `.cell`, `.hwpx`, `.csv`, `.tsv`** (and HTML `.xls`) files 100% offline with flexible column order, multi-sheet/table selector, class-number formats (`3`, `1-3`, `1반 3`, `3-1-15`, `30103`), and automatic gender detection.
+- **Excel / NEIS Paste & File Import (`엑셀·파일`)** — Paste a roster or open a local `.xlsx`, `.cell`, `.hwpx`, `.csv`, `.tsv`, `.txt`, or HTML-based `.xls` file. Choose a sheet or table and import class numbers such as `3`, `1-3`, `1반 3`, `3-1-15`, or `30103`. The app detects column order and gender entries automatically.
 - **Flexible Layouts (`책상 대형 · 통로 편집`)**: 5–8 column presets, up to 6 saved custom layouts, drag-free click swap/move, aisle insert/remove, lock seats, and fullscreen projector mode.
-- **Smart Assignment & Roulette (`자동 배정 · 원형 룰렛`)**: Gender pairing modes, front-row seats, previous-seat exclusion, animated roulette draw (single / row), and sequential name reveal.
+- **Smart Assignment & Roulette (`자동 배정 · 원형 룰렛`)** — Choose pairing options, prioritize front-row seats, exclude previous seats, draw one student or a full column at a time, and reveal names in sequence.
 - **Print & Export (`출력 · 한글 · 캡처 · 표 복사`)**:
   - A4 landscape print (student / teacher orientation, optional left roster, 4 monochrome shading modes)
   - Direct **Hangul (`.hwpx`, KS X 6101)** export (A4 landscape, `7 mm` margins, auto-fit to 1 page, 100% offline)
@@ -25,10 +26,20 @@ A zero-install, **single-file offline HTML** classroom seating chart manager for
 ## Offline & Privacy · 오프라인 및 개인정보 안내
 
 - **Zero third-party CDNs, web fonts, or tracking scripts.**
-- **Zero student data transmission**: All rosters and seating charts stay strictly inside your browser (`localStorage`) or the JSON files you save manually.
+- **Student data** — The app saves rosters and seating charts locally in your browser and does not upload them. JSON backups, HWPX documents, PNG captures, printouts, and clipboard copies can contain student information. Keep them private.
+- **백업과 복원** — PC나 브라우저를 바꾸거나 브라우저 데이터를 지우기 전에 [백업 저장]으로 JSON 파일을 보관하세요. 새 환경에서는 [백업 복원]으로 불러올 수 있습니다. 프로그램 HTML에는 학급 데이터가 포함되지 않습니다.
 - **Optional Update Check**: When online, the app performs a single read-only `GET` request to `https://eggcooky.github.io/seating/version.json` on startup to check for newer versions and verify `SHA-256` integrity. You can disable this anytime in **`[도움말]` → 「시작할 때 새 버전 확인」**.
 
-## Latest Changes (`v4.0.42` · 2026-12-10)
+## Latest Changes · 최신 변경 사항 (`v4.0.43` · 2026-12-11)
+
+- **Redo after name edits** — Pressing `Esc`, leaving a name blank, or retyping the original name preserves Redo. Confirming a different name clears Redo.
+- **Undo and Redo buttons** — Tooltips and accessible labels identify the next action. When names are hidden, both buttons omit action details.
+- **Read-only mode** — Use [출력] to print from the viewer. To edit here, close the existing editor and select [편집 다시 시도].
+
+<details>
+<summary>Previous releases · 이전 버전 변경 이력</summary>
+
+### Previous (`v4.0.42` · 2026-12-10)
 
 - **Preserved confirmed inline roster edits across Undo / Redo**: When a teacher adds or removes a student and then edits an existing student's name (committed via `Enter` or blur), gender, or class/number inline, those confirmed field updates are synced into existing undo roster snapshots by matching student ID — so undoing or redoing the add/remove no longer reverts the unrelated student edit.
 - **Kept canceled inline name drafts from mutating history**: In-progress typing, `Esc` cancellations, blank-input restorations, and reverting back to the original name before blur do not touch undo snapshots, preserving accurate rollback of earlier bulk roster edits.
@@ -92,6 +103,8 @@ A zero-install, **single-file offline HTML** classroom seating chart manager for
 - Added offline standard **Hangul (`.hwpx`)** direct export (A4 landscape, `7 mm` margins on all four sides, single-page fit, synced with orientation/roster/shading options; zero storage writes in read-only view).
 - Updated the print options modal actions to a clean `2×2` layout (**출력 · 한글 / 캡처 · 표 복사**) with a bottom **닫기** button.
 - Switched distribution license to **Freeware** (`Copyright (c) 2026 eggcooky. All rights reserved.`) and added Third-Party Open-Source Notices (MIT).
+
+</details>
 
 ---
 
