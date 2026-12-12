@@ -1,11 +1,11 @@
-# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.43`)
+# Classroom Seating Manager · 학급 스마트 자리 배치 매니저 (`v4.0.51`)
 
 A zero-install, **single-file offline HTML** classroom seating chart manager for teachers.  
 설치 없이 웹 또는 오프라인(`file://`) 단일 HTML 파일로 바로 사용할 수 있는 학급 자리 배치 도구입니다.
 
 - **Web App (GitHub Pages)**: https://eggcooky.github.io/seating/
-- **Offline Use** — Save [`index.html`](./index.html) and open it in Chrome or Edge. The in-app updater suggests `자리바꾸기(v4.0.43).html` for this release.
-- **오프라인 실행** — 앱에서 [최신 버전 받기]로 저장한 `자리바꾸기(v4.0.43).html`을 Chrome 또는 Edge에서 열어 주세요. 인터넷 연결 없이 사용할 수 있습니다.
+- **Offline Use** — Save [`index.html`](./index.html) and open it in Chrome or Edge. The in-app updater suggests `자리바꾸기(v4.0.51).html` for this release.
+- **오프라인 실행** — 앱에서 [최신 버전 받기]로 저장한 `자리바꾸기(v4.0.51).html`을 Chrome 또는 Edge에서 열어 주세요. 인터넷 연결 없이 사용할 수 있습니다.
 
 > This repository provides the single-file app and its update metadata (`version.json`). Source code is not publicly distributed here.
 
@@ -30,14 +30,65 @@ A zero-install, **single-file offline HTML** classroom seating chart manager for
 - **백업과 복원** — PC나 브라우저를 바꾸거나 브라우저 데이터를 지우기 전에 [백업 저장]으로 JSON 파일을 보관하세요. 새 환경에서는 [백업 복원]으로 불러올 수 있습니다. 프로그램 HTML에는 학급 데이터가 포함되지 않습니다.
 - **Optional Update Check**: When online, the app performs a single read-only `GET` request to `https://eggcooky.github.io/seating/version.json` on startup to check for newer versions and verify `SHA-256` integrity. You can disable this anytime in **`[도움말]` → 「시작할 때 새 버전 확인」**.
 
-## Latest Changes · 최신 변경 사항 (`v4.0.43` · 2026-12-11)
+## Latest Changes · 최신 변경 사항 (`v4.0.51` · 2026-12-13)
+
+- **파일 읽기** — 새 명렬표를 읽는 동안 이전 명단을 적용하거나 시트·표를 바꿀 수 없습니다. 파일을 읽지 못하면 기존 입력이 유지됩니다.
+- **제외 안내** — 성명이 빠진 줄과 제외 사유를 먼저 표시합니다. 안내가 20건을 넘으면 나머지도 펼쳐 볼 수 있습니다.
+- **등록 결과** — 입력 오류로 제외한 줄, 정원 초과 인원, 성별을 임시 지정한 인원을 구분합니다. 나이스 기본형과 성별 포함형, 개인 명렬표의 입력 방법과 저장 형식은 그대로입니다.
+
+<details>
+<summary>Previous releases · 이전 버전 변경 이력</summary>
+
+### Previous (`v4.0.50` · 2026-12-13)
+
+- **명렬표 미리보기** — 등록 인원과 성별 설정, 입력 경고를 적용 단계와 같은 기준으로 표시합니다. [한 번에 수정]에서 기존 학생의 성별을 생략하면 이전 값이 유지되며, 새로 추가되는 학생에게 기본값이 들어갈 때만 성별 경고가 표시됩니다.
+- **전체 선택** — [한 번에 수정] 창을 열자마자 전체를 선택하고 붙여넣을 때 기존 줄이 남던 문제를 고쳤습니다.
+- **삭제·교체 확인** — 확인창이 열린 뒤 명단이나 입력 내용이 바뀌면 적용을 멈춥니다. 미리보기를 다시 확인한 뒤 적용해 주세요.
+- 나이스 기본형과 성별 포함형, 개인 명렬표의 입력 방법과 저장 형식은 그대로입니다.
+
+### Previous (`v4.0.49` · 2026-12-13)
+
+- **명렬표 가져오기** — 열 제목이 있는 표와 간편 입력의 처리 코드를 분리했습니다. 나이스 기본 양식과 개인 명렬표의 입력 방법은 그대로입니다.
+- **입력 안내** — 비고가 있거나 열 순서가 다른 표는 열 제목까지 복사해 주세요. 이름에 공백이 있어도 마지막 성별 칸은 생략할 수 있습니다.
+
+### Previous (`v4.0.48` · 2026-12-13)
+
+- **명렬표 일괄 수정** — 번호 다음에는 이름 한 칸과 선택 성별만 입력합니다. 열 제목 없이 비고가 섞이거나 성별 칸에 다른 값이 들어가면 해당 줄을 안내하고 [한 번에 수정]을 보류합니다. 비고가 있거나 번호·성별·이름 순서로 입력할 때는 열 제목도 복사해 주세요.
+- **영문 이름** — 이름·성별 표에서 마지막 성별 칸을 생략해도 공백을 포함한 영문 이름을 유지합니다.
+- **합반** — 학년·반·번호·성명 순서로 여러 반에서 한 명씩 붙여넣어도 원래 학반과 번호를 유지합니다. 연번과 반을 구분하기 어려워 번호가 중복되면 열 제목을 요청합니다.
+
+### Previous (`v4.0.47` · 2026-12-12)
+
+- **나이스 명렬표** — 기본 양식은 학년 · 반 · 번호 · 성명 · 비고 순서입니다. 성별이 있으면 성명과 비고 사이에 둡니다.
+- **개인 명렬표** — 열 제목을 포함하면 열 순서를 바꿔도 됩니다. 성별은 남·여, 남자·여자, 남성·여성, 남학생·여학생, M·F, Male·Female로 적거나 생략할 수 있습니다. 영문은 대소문자를 구분하지 않습니다.
+- **성명 누락 방지** — 이름이 비어 있는 행은 비고에서 이름을 가져오지 않습니다. 일반 등록에서는 해당 행을 제외하고 [한 번에 수정]에서는 오류를 고칠 때까지 적용을 보류합니다.
+- **간편 입력** — 열 제목이 없으면 한 표에서 같은 순서를 사용해 주세요. 예를 들어 `1 가상가람 남자`, `2 가상다솜 여자`, `3 가상보람`을 한 줄씩 입력할 수 있습니다.
+
+### Previous (`v4.0.46` · 2026-12-12)
+
+- **명렬표 보호** — 빈 학급에 새 명단을 등록하면 이전 명단의 되돌리기와 다시 실행 기록을 정리합니다.
+- **엑셀·파일** — 마지막 빈 열이 생략된 표에서도 성명 누락을 안내합니다. [한 번에 수정]에서는 누락 행을 고칠 때까지 적용을 막습니다.
+- **백업 저장** — 저장 중 편집하거나 학급을 전환하면 최신 내용을 다시 백업하도록 안내합니다. 이후 복원할 때 미저장 변경 확인이 유지됩니다.
+- **확인 버튼** — 두 단계 확인이 필요한 작업에서 Enter를 길게 눌러도 첫 입력만 처리합니다.
+- **학급 목록** — 상단에서 수정한 제목은 명단이 브라우저에 저장된 후 목록에 반영합니다.
+
+### Previous (`v4.0.45` · 2026-12-12)
+
+- **단축키 반복 입력** — 이름을 확정하고 입력칸을 떠난 뒤 되돌리기나 다시 실행 단축키를 길게 눌러도 첫 입력만 처리합니다.
+- **학급 목록** — 명렬표 복원 후 브라우저 저장에 실패하면 학급을 바꿔도 기존 저장본의 제목을 유지합니다. 다시 저장하면 새 제목이 반영됩니다.
+- **파일 읽기 오류** — 학급을 바꾸거나 다른 파일을 선택한 뒤에는 이전 파일의 오류 안내를 건너뜁니다.
+
+### Previous (`v4.0.44` · 2026-12-11)
+
+- **백업 복원** — 파일을 읽는 중 학급을 바꾸면 복원을 취소합니다. 파일을 다시 선택하면 마지막 선택을 적용합니다.
+- **명렬표 되돌리기** — 일반 화면에서 명단을 바꾸면 다른 화면의 오래된 명단 복원 기록을 정리해 이후 추가한 학생을 보호합니다. 일반 화면에서 작업 순서대로 되돌릴 수 있습니다.
+- **저장 실패 안내** — 가져온 명단을 브라우저에 저장할 수 없으면 현재 화면에서 [백업 저장]으로 보관할 수 있도록 안내합니다.
+
+### Previous (`v4.0.43` · 2026-12-11)
 
 - **Redo after name edits** — Pressing `Esc`, leaving a name blank, or retyping the original name preserves Redo. Confirming a different name clears Redo.
 - **Undo and Redo buttons** — Tooltips and accessible labels identify the next action. When names are hidden, both buttons omit action details.
 - **Read-only mode** — Use [출력] to print from the viewer. To edit here, close the existing editor and select [편집 다시 시도].
-
-<details>
-<summary>Previous releases · 이전 버전 변경 이력</summary>
 
 ### Previous (`v4.0.42` · 2026-12-10)
 
